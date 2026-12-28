@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitrine de Dicas - Amigo Oculto da Família Padovani</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (divertida para placas/títulos) & Nunito (leitura suave) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top left, #fef3c7 0%, #fde68a 25%, #fed7aa 55%, #fecdd3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Padrão de confetes sutis no fundo */
+    .bg-confetti {
+      background-image:
+        radial-gradient(#f59e0b 2px, transparent 2px),
+        radial-gradient(#ec4899 2px, transparent 2px),
+        radial-gradient(#3b82f6 2px, transparent 2px),
+        radial-gradient(#10b981 2px, transparent 2px);
+      background-size: 80px 80px;
+      background-position: 0 0, 40px 40px, 20px 60px, 60px 20px;
+    }
+
+    /* Mecânica de Flip 3D das Cartas */
+    .card-scene {
+      perspective: 1200px;
+      height: 360px;
+    }
+
+    @media (max-width: 640px) {
+      .card-scene {
+        height: 335px;
+      }
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .card-scene.is-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 12px 25px -5px rgba(15, 23, 42, 0.16), 0 6px 10px -6px rgba(15, 23, 42, 0.1);
+      transition: box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    .card-scene:hover .card-face {
+      box-shadow: 0 20px 32px -6px rgba(15, 23, 42, 0.24);
+    }
+
+    .card-front {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 4px solid #ffffff;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 4px solid #ffffff;
+    }
+
+    /* Estilo Placa de Loja / Letreiro */
+    .store-sign {
+      position: relative;
+      background: #ffffff;
+      border-radius: 1rem;
+      box-shadow:
+        0 6px 0 rgba(15, 23, 42, 0.18),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Parafusos decorativos da placa */
+    .store-sign::before,
+    .store-sign::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+    }
+    .store-sign::before { left: 10px; }
+    .store-sign::after { right: 10px; }
+
+    /* Animação suave no modal */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Brilho dourado para cartas oficiais (Cacau, Miguel e Davi) */
+    .official-badge {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24, #d97706);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body class="bg-confetti text-slate-800 antialiased selection:bg-amber-300 selection:text-slate-900">
+
+  <!-- Cabeçalho Festivo -->
+  <header class="pt-6 pb-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-xl border-4 border-white">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">
+            <span>🎁</span> Sorteio Realizado • Vitrine de Presentes
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+            Amigo Oculto da <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-amber-500 to-indigo-600">Família Padovani</span>
+          </h1>
+          <p class="mt-1.5 text-slate-600 text-sm sm:text-base font-semibold max-w-2xl mx-auto lg:mx-0">
+            Clique em qualquer placa para descobrir a "interpretação oficial" da lista de desejos de cada participante!
+          </p>
+        </div>
+
+        <!-- Barra de Controles -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+          <!-- Busca -->
+          <div class="relative flex-1 sm:w-56">
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </span>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Buscar participante..."
+              class="w-full pl-10 pr-8 py-2.5 rounded-2xl bg-slate-100 border-2 border-slate-200 focus:border-amber-400 focus:bg-white focus:outline-none text-sm font-bold text-slate-800 placeholder-slate-400 transition"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              title="Limpar busca"
+              class="hidden absolute inset-y-0 right-2.5 items-center text-slate-400 hover:text-slate-700 font-bold text-sm px-1"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Botão Virar / Desvirar Todas -->
+          <button
+            id="toggleAllBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 active:scale-95 text-white font-display font-semibold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span id="toggleAllIcon">🔄</span>
+            <span id="toggleAllText">Virar Todas</span>
+          </button>
+
+          <!-- Botão Embaralhar -->
+          <button
+            id="shuffleBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-95 text-white font-display font-semibold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>🎲</span>
+            <span>Embaralhar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de status rápida -->
+      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-500">
+        <div>
+          Cartas reveladas: <span id="flippedCounter" class="text-indigo-600 font-extrabold">0</span> de <span id="totalCounter">20</span>
+        </div>
+        <div class="text-slate-400">
+          💡 Dica: Clique na carta virada ou em <span class="text-slate-600">"Ampliar na Tela"</span> para projetar na TV!
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Grid de Cartas -->
+  <main class="px-4 sm:px-6 lg:px-8 pb-16 max-w-7xl mx-auto">
+    <div id="emptyState" class="hidden bg-white/90 rounded-3xl p-10 text-center shadow-lg border-4 border-white my-6">
+      <div class="text-5xl mb-3">🕵️‍♂️</div>
+      <h2 class="font-display text-2xl font-bold text-slate-800">Nenhum participante encontrado</h2>
+      <p class="text-slate-500 font-semibold mt-1">Tente digitar outro nome na busca acima.</p>
+    </div>
+
+    <div
+      id="cardsGrid"
+      class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5"
+    >
+      <!-- Cartas injetadas via JS -->
+    </div>
+  </main>
+
+  <!-- Modal Ampliado para TV / Roda da Família -->
+  <div
+    id="tvModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="modal-pop relative w-full max-w-2xl bg-white rounded-3xl border-4 border-white shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+      <!-- Topo colorido do modal -->
+      <div id="modalHeaderBar" class="px-5 py-3.5 flex items-center justify-between text-white bg-gradient-to-r from-indigo-600 to-purple-600">
+        <div class="flex items-center gap-2.5">
+          <span id="modalNumber" class="px-2.5 py-0.5 rounded-full bg-white/25 font-display font-bold text-sm">#01</span>
+          <span id="modalTag" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider opacity-95">Vitrine Oficial</span>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/35 flex items-center justify-center font-bold text-lg transition cursor-pointer"
+          aria-label="Fechar"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Conteúdo do Modal -->
+      <div class="p-5 sm:p-7 overflow-y-auto flex-1 flex flex-col items-center text-center">
+        <!-- Placa com o nome -->
+        <div class="store-sign px-6 py-2.5 border-2 border-slate-200 mb-4 inline-block">
+          <h2 id="modalName" class="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            Nome
+          </h2>
+        </div>
+
+        <!-- Ilustração SVG Ampliada -->
+        <div id="modalSvgContainer" class="w-full max-w-md aspect-[240/170] rounded-2xl overflow-hidden shadow-inner border-2 border-slate-100 bg-slate-50 flex items-center justify-center mb-4">
+          <!-- SVG inserido via JS -->
+        </div>
+
+        <!-- Manchete e Legenda -->
+        <h3 id="modalHeadline" class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-2">
+          Manchete
+        </h3>
+        <p id="modalCaption" class="text-slate-600 text-base sm:text-lg font-semibold leading-relaxed max-w-xl">
+          Legenda
+        </p>
+      </div>
+
+      <!-- Rodapé com Navegação Anterior / Próxima -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+        <button
+          id="prevModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-200 font-display font-semibold text-slate-700 text-sm sm:text-base transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>⬅️</span> Anterior
+        </button>
+
+        <span id="modalPositionText" class="text-xs sm:text-sm font-extrabold text-slate-400">
+          1 de 20
+        </span>
+
+        <button
+          id="nextModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-display font-semibold text-sm sm:text-base transition flex items-center gap-1.5 cursor-pointer"
+        >
+          Próxima <span>➡️</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Banco de dados completo dos 20 participantes com SVGs vetoriais exclusivos (viewBox="0 0 240 170")
+    const PARTICIPANTS = [
+      {
+        id: 1,
+        name: "Ana Clara",
+        serious: false,
+        themeGradient: "from-yellow-400 via-amber-500 to-rose-500",
+        signColor: "text-rose-600",
+        headline: "Carta Rara: Marombachu de Batom!",
+        caption: "Treino pesado na academia, make impecável no espelho e uma carta ultra rara direto da Geek Naquele Pique!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="100%" stop-color="#fda4af"/>
+              </linearGradient>
+              <linearGradient id="cardGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#facc15"/>
+                <stop offset="50%" stop-color="#fef08a"/>
+                <stop offset="100%" stop-color="#eab308"/>
+              </linearGradient>
+            </defs>
+            <rect width="240" height="170" fill="url(#bg1)"/>
+            <!-- Moldura de Carta Colecionável -->
+            <rect x="48" y="8" width="144" height="154" rx="12" fill="url(#cardGold)" stroke="#ca8a04" stroke-width="3"/>
+            <rect x="56" y="26" width="128" height="92" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <!-- Topo da Carta -->
+            <text x="60" y="20" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="700" fill="#713f12">MAROMBACHU EX</text>
+            <text x="160" y="20" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="#dc2626">HP 999</text>
+            <!-- Espelho de camarim à esquerda -->
+            <ellipse cx="78" cy="74" rx="15" ry="24" fill="#bae6fd" stroke="#f43f5e" stroke-width="3"/>
+            <circle cx="78" cy="51" r="2.5" fill="#fef08a"/>
+            <circle cx="65" cy="64" r="2.5" fill="#fef08a"/>
+            <circle cx="65" cy="84" r="2.5" fill="#fef08a"/>
+            <!-- Monstrinho Musculoso de Regata Rosa -->
+            <!-- Braço musculoso esquerdo -->
+            <path d="M104 78 Q88 68 95 54 Q102 48 110 62" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+            <!-- Braço direito segurando batom -->
+            <path d="M144 78 Q160 68 153 55" fill="none" stroke="#facc15" stroke-width="11" stroke-linecap="round"/>
+            <path d="M144 78 Q160 68 153 55" fill="none" stroke="#854d0e" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Orelhas pontudas -->
+            <polygon points="108,46 100,28 116,40" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+            <polygon points="100,28 103,35 107,33" fill="#1e293b"/>
+            <polygon points="140,46 148,28 132,40" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+            <polygon points="148,28 145,35 141,33" fill="#1e293b"/>
+            <!-- Corpo e Regata de Academia -->
+            <ellipse cx="124" cy="86" rx="22" ry="26" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+            <path d="M106 68 L142 68 L145 105 L103 105 Z" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
+            <text x="124" y="90" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" font-weight="700" fill="#ffffff">GYM</text>
+            <!-- Cabeça -->
+            <circle cx="124" cy="54" r="18" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+            <!-- Cílios postiços e olhos -->
+            <circle cx="117" cy="51" r="3" fill="#1e293b"/>
+            <circle cx="131" cy="51" r="3" fill="#1e293b"/>
+            <path d="M113 48 L110 45 M115 47 L113 44" stroke="#1e293b" stroke-width="1.5"/>
+            <path d="M135 48 L138 45 M133 47 L135 44" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Blush rosa forte -->
+            <circle cx="111" cy="57" r="4.5" fill="#fb7185" opacity="0.85"/>
+            <circle cx="137" cy="57" r="4.5" fill="#fb7185" opacity="0.85"/>
+            <!-- Batom vermelho carnudo -->
+            <ellipse cx="124" cy="61" rx="5.5" ry="3.2" fill="#e11d48"/>
+            <!-- Batom na mão -->
+            <rect x="148" y="49" width="7" height="10" rx="1.5" fill="#1e293b"/>
+            <polygon points="149,49 154,49 154,43 149,45" fill="#e11d48"/>
+            <!-- Selo Geek Naquele Pique -->
+            <rect x="58" y="123" width="124" height="31" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="120" y="135" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8.5" font-weight="700" fill="#b45309">★ GEEK NAQUELE PIQUE ★</text>
+            <text x="120" y="147" text-anchor="middle" font-family="Nunito, sans-serif" font-size="7.5" font-weight="800" fill="#475569">Supino + Gloss Brilhante (+500)</text>
+          </svg>
+        `
+      },
+      {
+        id: 2,
+        name: "Maria Luiza",
+        serious: false,
+        themeGradient: "from-emerald-400 via-teal-500 to-cyan-600",
+        signColor: "text-teal-700",
+        headline: "Marombeira do Spa & Pijama!",
+        caption: "Levantando 100kg no supino com máscara facial verde e pepino nos olhos — tudo pronta pra cair direto na cama!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#ccfbf1"/>
+            <!-- Tapete de quarto/academia -->
+            <ellipse cx="120" cy="154" rx="85" ry="11" fill="#5eead4"/>
+            <!-- Barra com anilhas gigantes -->
+            <rect x="28" y="42" width="184" height="6" rx="3" fill="#334155"/>
+            <rect x="34" y="24" width="12" height="42" rx="4" fill="#0f172a"/>
+            <rect x="48" y="29" width="9" height="32" rx="3" fill="#f43f5e"/>
+            <rect x="194" y="24" width="12" height="42" rx="4" fill="#0f172a"/>
+            <rect x="183" y="29" width="9" height="32" rx="3" fill="#f43f5e"/>
+            <!-- Braços musculosos segurando a barra -->
+            <path d="M92 84 Q72 72 78 45" fill="none" stroke="#fdba74" stroke-width="13" stroke-linecap="round"/>
+            <path d="M148 84 Q168 72 162 45" fill="none" stroke="#fdba74" stroke-width="13" stroke-linecap="round"/>
+            <!-- Corpo com Pijama de Estrelinhas -->
+            <rect x="92" y="76" width="56" height="48" rx="14" fill="#a855f7" stroke="#6b21a8" stroke-width="2.5"/>
+            <circle cx="106" cy="92" r="3" fill="#fef08a"/>
+            <circle cx="132" cy="88" r="2.5" fill="#fef08a"/>
+            <circle cx="118" cy="108" r="3" fill="#fef08a"/>
+            <circle cx="136" cy="112" r="2.5" fill="#fef08a"/>
+            <!-- Pernas e Pantufas de Ursinho -->
+            <rect x="98" y="122" width="16" height="24" rx="6" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/>
+            <rect x="126" y="122" width="16" height="24" rx="6" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/>
+            <ellipse cx="104" cy="148" rx="13" ry="8" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+            <ellipse cx="136" cy="148" rx="13" ry="8" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+            <!-- Cabeça com Toalha Spa + Máscara Verde + Pepinos -->
+            <circle cx="120" cy="58" r="21" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>
+            <!-- Toalha enrolada na cabeça -->
+            <path d="M98 48 Q120 24 142 48 Q135 55 120 50 Q105 55 98 48 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <!-- Rodelas de pepino nos olhos -->
+            <circle cx="112" cy="57" r="6.5" fill="#bef264" stroke="#3f6212" stroke-width="1.8"/>
+            <circle cx="128" cy="57" r="6.5" fill="#bef264" stroke="#3f6212" stroke-width="1.8"/>
+            <!-- Sorriso zen -->
+            <path d="M114 68 Q120 73 126 68" fill="none" stroke="#14532d" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 3,
+        name: "Mônica",
+        serious: false,
+        themeGradient: "from-red-500 via-orange-500 to-amber-500",
+        signColor: "text-red-700",
+        headline: "Monstra do Whey & Acessórios!",
+        caption: "Chega na academia batendo o pote gigante de suplemento e cheia de pulseiras como troféu de guerra!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#ffedd5"/>
+            <!-- Raios de força no fundo -->
+            <polygon points="120,85 20,10 60,10" fill="#fed7aa"/>
+            <polygon points="120,85 220,10 180,10" fill="#fed7aa"/>
+            <polygon points="120,85 10,120 10,80" fill="#fed7aa"/>
+            <polygon points="120,85 230,120 230,80" fill="#fed7aa"/>
+            <!-- Corpo super musculoso estilo lenhadora -->
+            <path d="M84 74 L156 74 L146 142 L94 142 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+            <!-- Camisa xadrez aberta por cima -->
+            <path d="M82 72 L98 72 L95 144 L78 144 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+            <path d="M142 72 L158 72 L162 144 L145 144 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+            <!-- Braço esquerdo levantando Pote Gigante de Whey -->
+            <path d="M84 78 Q56 76 62 52" fill="none" stroke="#fed7aa" stroke-width="15" stroke-linecap="round"/>
+            <!-- Pulseiras e acessórios no pulso -->
+            <rect x="53" y="54" width="17" height="5" rx="2" fill="#facc15"/>
+            <rect x="53" y="61" width="17" height="5" rx="2" fill="#ec4899"/>
+            <!-- Pote Gigante de Whey -->
+            <rect x="34" y="16" width="46" height="44" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <rect x="38" y="11" width="38" height="7" rx="2" fill="#ef4444"/>
+            <rect x="37" y="27" width="40" height="22" fill="#facc15"/>
+            <text x="57" y="38" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" font-weight="700" fill="#0f172a">MEGA</text>
+            <text x="57" y="46" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" font-weight="700" fill="#dc2626">WHEY</text>
+            <!-- Braço direito com Coqueteleira -->
+            <path d="M156 78 Q184 76 178 54" fill="none" stroke="#fed7aa" stroke-width="15" stroke-linecap="round"/>
+            <rect x="170" y="57" width="17" height="5" rx="2" fill="#3b82f6"/>
+            <polygon points="168,30 190,30 186,56 172,56" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+            <rect x="166" y="24" width="26" height="6" rx="2" fill="#0f172a"/>
+            <!-- Cabeça determinada com faixa e brincão -->
+            <circle cx="120" cy="48" r="21" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <rect x="99" y="35" width="42" height="7" rx="3" fill="#ef4444"/>
+            <!-- Argolas douradas enormes -->
+            <circle cx="97" cy="54" r="6" fill="none" stroke="#facc15" stroke-width="2.5"/>
+            <circle cx="143" cy="54" r="6" fill="none" stroke="#facc15" stroke-width="2.5"/>
+            <!-- Sobrancelhas brabas e sorriso -->
+            <path d="M108 44 L117 47 M132 44 L123 47" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="113" cy="50" r="2.5" fill="#0f172a"/>
+            <circle cx="127" cy="50" r="2.5" fill="#0f172a"/>
+            <path d="M112 58 Q120 64 128 58" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 4,
+        name: "Cristiana",
+        serious: false,
+        themeGradient: "from-pink-500 via-rose-500 to-purple-600",
+        signColor: "text-purple-700",
+        headline: "Bruta no Supino, Romântica no Pijama!",
+        caption: "Puxa ferro com cara de poucos amigos, mas chega em casa, veste o pijama e chora lendo Amores Improváveis!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#fce7f3"/>
+            <!-- Corações flutuando ao redor -->
+            <text x="36" y="42" font-size="18" fill="#ec4899">💖</text>
+            <text x="184" y="38" font-size="16" fill="#f43f5e">💕</text>
+            <text x="44" y="135" font-size="15" fill="#db2777">💘</text>
+            <!-- Corpo musculoso com top de treino + calça de pijama -->
+            <path d="M88 72 L152 72 L146 104 L94 104 Z" fill="#1e293b"/>
+            <rect x="92" y="102" width="56" height="48" rx="8" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+            <!-- Bolinhas do pijama -->
+            <circle cx="105" cy="116" r="3" fill="#ffffff"/>
+            <circle cx="135" cy="118" r="3" fill="#ffffff"/>
+            <circle cx="120" cy="134" r="3" fill="#ffffff"/>
+            <!-- Braços fortes segurando pilha de livros -->
+            <path d="M88 76 Q66 95 92 110" fill="none" stroke="#fdba74" stroke-width="14" stroke-linecap="round"/>
+            <path d="M152 76 Q174 95 148 110" fill="none" stroke="#fdba74" stroke-width="14" stroke-linecap="round"/>
+            <!-- Pilha de Livros "Amores Improváveis" -->
+            <rect x="84" y="106" width="72" height="12" rx="3" fill="#be185d" stroke="#831843" stroke-width="1.5"/>
+            <rect x="86" y="94" width="68" height="12" rx="3" fill="#9333ea" stroke="#581c87" stroke-width="1.5"/>
+            <rect x="88" y="82" width="64" height="12" rx="3" fill="#e11d48" stroke="#881337" stroke-width="1.5"/>
+            <text x="120" y="91" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="6.8" font-weight="700" fill="#ffffff">AMORES IMPROVÁVEIS</text>
+            <!-- Cabeça durona tentando segurar o choro emocionado -->
+            <circle cx="120" cy="48" r="21" fill="#fdba74" stroke="#9a3412" stroke-width="2.5"/>
+            <path d="M107 43 L116 46 M133 43 L124 46" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="113" cy="49" r="2.8" fill="#1e293b"/>
+            <circle cx="127" cy="49" r="2.8" fill="#1e293b"/>
+            <!-- Lágrima de emoção -->
+            <path d="M133 52 Q137 59 133 62 Q129 59 133 52 Z" fill="#38bdf8"/>
+            <!-- Biquinho segurando o suspiro -->
+            <path d="M114 60 Q120 57 126 60" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 5,
+        name: "Raul",
+        serious: false,
+        themeGradient: "from-fuchsia-500 via-pink-500 to-rose-400",
+        signColor: "text-fuchsia-700",
+        headline: "Top Model da Passarela de Havaianas!",
+        caption: "Transformou o combo básico 'camisa, shorts e chinelo' num desfile de alta costura com brilho e muito glamour!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#fdf4ff"/>
+            <!-- Passarela iluminada -->
+            <polygon points="75,170 165,170 145,115 95,115" fill="#f0abfc" stroke="#d946ef" stroke-width="2"/>
+            <!-- Holofotes -->
+            <polygon points="20,0 115,155 85,155" fill="#fef08a" opacity="0.45"/>
+            <polygon points="220,0 155,155 125,155" fill="#fef08a" opacity="0.45"/>
+            <!-- Pernas cruzadas em pose de passarela -->
+            <path d="M113 102 L106 144" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <path d="M127 102 L132 144" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <!-- Havaianas Rosa Choque com Brilhos -->
+            <ellipse cx="104" cy="148" rx="11" ry="5" fill="#ec4899" stroke="#9d174d" stroke-width="1.5"/>
+            <ellipse cx="134" cy="148" rx="11" ry="5" fill="#ec4899" stroke="#9d174d" stroke-width="1.5"/>
+            <!-- Shorts curtinho estiloso -->
+            <path d="M103 86 L137 86 L140 106 L122 106 L120 98 L118 106 L100 106 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+            <!-- Camisa fashion amarradinha -->
+            <path d="M102 56 L138 56 L136 86 L104 86 Z" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+            <!-- Pose delicada dos braços (mão na cintura e mão abanando) -->
+            <path d="M102 60 L86 74 L103 84" fill="none" stroke="#fed7aa" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M138 60 Q156 54 158 40" fill="none" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+            <!-- Cabeça com óculos coração e biquinho -->
+            <circle cx="120" cy="38" r="17" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <path d="M106 29 Q120 18 134 29" fill="#451a03"/>
+            <!-- Óculos escuros rosa -->
+            <rect x="107" y="33" width="11" height="7" rx="3" fill="#be185d"/>
+            <rect x="122" y="33" width="11" height="7" rx="3" fill="#be185d"/>
+            <line x1="118" y1="36" x2="122" y2="36" stroke="#be185d" stroke-width="2"/>
+            <!-- Beijinho fashion -->
+            <circle cx="120" cy="46" r="3" fill="#e11d48"/>
+            <text x="162" y="34" font-size="14">✨</text>
+            <text x="66" y="54" font-size="14">💖</text>
+          </svg>
+        `
+      },
+      {
+        id: 6,
+        name: "Janete",
+        serious: false,
+        themeGradient: "from-lime-500 via-emerald-500 to-teal-600",
+        signColor: "text-emerald-700",
+        headline: "Super-Heroína Nuvem de Hortelã!",
+        caption: "Bíceps blindados no top de academia e uma nuvem oficial de hidratante cheiroso por onde passa!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#ecfdf5"/>
+            <!-- Nuvens perfumadas -->
+            <circle cx="48" cy="54" r="18" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+            <circle cx="64" cy="50" r="15" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+            <circle cx="184" cy="52" r="18" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+            <circle cx="168" cy="48" r="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+            <!-- Capa esvoaçante -->
+            <path d="M88 68 L58 146 L182 146 L152 68 Z" fill="#10b981" stroke="#047857" stroke-width="2"/>
+            <!-- Tronco forte de Top de Academia -->
+            <path d="M94 68 L146 68 L140 112 L100 112 Z" fill="#fdba74" stroke="#9a3412" stroke-width="2"/>
+            <path d="M95 72 L145 72 L143 92 L97 92 Z" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+            <text x="120" y="85" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" font-weight="700" fill="#ffffff">TOP G</text>
+            <!-- Calça legging -->
+            <path d="M100 112 L140 112 L144 154 L124 154 L120 128 L116 154 L96 154 Z" fill="#0f172a"/>
+            <!-- Braços fortes erguendo os 2 cremes -->
+            <path d="M94 72 Q68 68 64 46" fill="none" stroke="#fdba74" stroke-width="13" stroke-linecap="round"/>
+            <path d="M146 72 Q172 68 176 46" fill="none" stroke="#fdba74" stroke-width="13" stroke-linecap="round"/>
+            <!-- Creme 1: Nuvem de Alegria -->
+            <rect x="52" y="22" width="22" height="30" rx="5" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+            <text x="63" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="6.5" font-weight="700" fill="#ffffff">NUVEM</text>
+            <!-- Creme 2: Capim Limão -->
+            <rect x="166" y="22" width="22" height="30" rx="5" fill="#84cc16" stroke="#3f6212" stroke-width="2"/>
+            <text x="177" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="6.5" font-weight="700" fill="#ffffff">LIMÃO</text>
+            <!-- Cabeça sorridente -->
+            <circle cx="120" cy="46" r="19" fill="#fdba74" stroke="#9a3412" stroke-width="2.5"/>
+            <circle cx="113" cy="44" r="2.5" fill="#0f172a"/>
+            <circle cx="127" cy="44" r="2.5" fill="#0f172a"/>
+            <path d="M112 52 Q120 60 128 52" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 7,
+        name: "Lourdes",
+        serious: false,
+        themeGradient: "from-orange-500 via-amber-500 to-yellow-500",
+        signColor: "text-orange-700",
+        headline: "General da Cozinha de Bermuda!",
+        caption: "Comanda as panelas como escudo e espada, usando bermuda tática e mãos 100% hidratadas!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#fffbeb"/>
+            <!-- Azulejos de cozinha -->
+            <line x1="0" y1="55" x2="240" y2="55" stroke="#fde68a" stroke-width="2"/>
+            <line x1="0" y1="110" x2="240" y2="110" stroke="#fde68a" stroke-width="2"/>
+            <line x1="80" y1="0" x2="80" y2="170" stroke="#fde68a" stroke-width="2"/>
+            <line x1="160" y1="0" x2="160" y2="170" stroke="#fde68a" stroke-width="2"/>
+            <!-- Tronco e Bermuda -->
+            <rect x="94" y="68" width="52" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <!-- Bermuda estampada -->
+            <path d="M94 106 L146 106 L150 138 L123 138 L120 122 L117 138 L90 138 Z" fill="#0284c7" stroke="#075985" stroke-width="2"/>
+            <circle cx="105" cy="120" r="3" fill="#facc15"/>
+            <circle cx="136" cy="124" r="3" fill="#facc15"/>
+            <!-- Pernas -->
+            <rect x="98" y="138" width="12" height="22" rx="4" fill="#fed7aa"/>
+            <rect x="130" y="138" width="12" height="22" rx="4" fill="#fed7aa"/>
+            <!-- Braço esquerdo segurando Panela como Escudo -->
+            <path d="M94 74 L74 92" stroke="#fed7aa" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="64" cy="94" r="24" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+            <circle cx="64" cy="94" r="16" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <rect x="30" y="90" width="14" height="7" rx="3" fill="#1e293b"/>
+            <!-- Braço direito erguendo Espátula como Espada -->
+            <path d="M146 74 L172 60" stroke="#fed7aa" stroke-width="11" stroke-linecap="round"/>
+            <rect x="172" y="34" width="5" height="32" rx="2" fill="#475569" transform="rotate(18 174 50)"/>
+            <rect x="169" y="20" width="16" height="18" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="2" transform="rotate(18 177 29)"/>
+            <!-- Creme hidratante na bancada ao lado -->
+            <rect x="192" y="126" width="22" height="32" rx="5" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+            <text x="203" y="146" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="6.5" font-weight="700" fill="#ffffff">CREME</text>
+            <!-- Cabeça com Chapéu de Chef -->
+            <circle cx="120" cy="48" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <path d="M102 34 Q98 14 120 14 Q142 14 138 34 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="114" cy="46" r="2.5" fill="#1e293b"/>
+            <circle cx="126" cy="46" r="2.5" fill="#1e293b"/>
+            <path d="M113 54 Q120 60 127 54" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 8,
+        name: "Toninho",
+        serious: false,
+        themeGradient: "from-amber-600 via-yellow-600 to-lime-600",
+        signColor: "text-amber-800",
+        headline: "Cavaleiro do Agro de Chinelo e Canivete!",
+        caption: "Desfila a cavalo com roupa nova, chinelo no estribo e um canivete brilhando mais que espada!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#fef3c7"/>
+            <!-- Chão da fazenda -->
+            <rect x="0" y="138" width="240" height="32" fill="#84cc16"/>
+            <!-- Cavalo simpático -->
+            <ellipse cx="115" cy="112" rx="44" ry="22" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+            <!-- Pernas do cavalo -->
+            <rect x="82" y="126" width="9" height="28" rx="3" fill="#78350f"/>
+            <rect x="102" y="126" width="9" height="28" rx="3" fill="#78350f"/>
+            <rect x="128" y="126" width="9" height="28" rx="3" fill="#78350f"/>
+            <rect x="145" y="126" width="9" height="28" rx="3" fill="#78350f"/>
+            <!-- Pescoço e Cabeça do Cavalo -->
+            <path d="M144 102 L166 64 L182 72 L156 112 Z" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+            <ellipse cx="176" cy="70" rx="14" ry="10" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+            <circle cx="174" cy="67" r="2.5" fill="#0f172a"/>
+            <path d="M174 74 Q180 78 185 73" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <!-- Rabo do cavalo -->
+            <path d="M71 106 Q52 114 58 136" fill="none" stroke="#451a03" stroke-width="7" stroke-linecap="round"/>
+            <!-- Toninho montado -->
+            <rect x="102" y="64" width="26" height="34" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+            <!-- Perna e Chinelo de dedo no estribo -->
+            <path d="M114 96 L114 122 L124 122" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="126" cy="124" rx="9" ry="4" fill="#facc15" stroke="#854d0e" stroke-width="1.5"/>
+            <!-- Braço erguendo Canivete brilhante -->
+            <path d="M126 70 L146 46" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+            <rect x="143" y="36" width="8" height="16" rx="2" fill="#dc2626" transform="rotate(25 147 44)"/>
+            <polygon points="150,35 162,16 156,38" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+            <text x="160" y="20" font-size="13">✨</text>
+            <!-- Cabeça e Chapéu Cowboy -->
+            <circle cx="115" cy="48" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <ellipse cx="115" cy="36" rx="24" ry="5" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+            <path d="M103 36 L106 24 L124 24 L127 36 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+            <circle cx="119" cy="46" r="2" fill="#0f172a"/>
+            <path d="M114 52 Q119 56 123 52" fill="none" stroke="#0f172a" stroke-width="2"/>
+          </svg>
+        `
+      },
+      {
+        id: 9,
+        name: "Cacau",
+        serious: true,
+        themeGradient: "from-slate-800 via-blue-900 to-indigo-900",
+        signColor: "text-blue-700",
+        headline: "Pedido Oficial: PlayStation 5!",
+        caption: "Sem brincadeiras por aqui — missão nível máximo para garantir a nova geração dos games!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="psBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#1e3a8a"/>
+              </linearGradient>
+            </defs>
+            <rect width="240" height="170" fill="url(#psBg)"/>
+            <!-- Círculo de brilho neon -->
+            <circle cx="120" cy="85" r="64" fill="#3b82f6" opacity="0.22"/>
+            <circle cx="120" cy="85" r="46" fill="#60a5fa" opacity="0.18"/>
+            <!-- Console PS5 em pé -->
+            <rect x="82" y="20" width="38" height="122" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <!-- Luz azul LED do PS5 -->
+            <line x1="86" y1="24" x2="86" y2="138" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <line x1="116" y1="24" x2="116" y2="138" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <!-- Placas brancas laterais elegantes -->
+            <path d="M84 18 Q74 80 82 144 L90 144 Q84 80 90 18 Z" fill="#f8fafc"/>
+            <path d="M118 18 Q128 80 120 144 L112 144 Q118 80 112 18 Z" fill="#f8fafc"/>
+            <!-- Base do console -->
+            <ellipse cx="101" cy="145" rx="26" ry="5" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+            <!-- Controle DualSense à direita -->
+            <g transform="translate(126, 86)">
+              <path d="M14 14 Q28 8 44 8 Q60 8 74 14 L82 42 Q84 52 74 54 Q66 54 60 40 L28 40 Q22 54 14 54 Q4 52 6 42 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M24 26 L64 26 L60 40 L28 40 Z" fill="#0f172a"/>
+              <!-- Touchpad com borda azul -->
+              <rect x="31" y="11" width="26" height="13" rx="3" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.5"/>
+              <!-- Analógicos -->
+              <circle cx="33" cy="33" r="4.5" fill="#334155"/>
+              <circle cx="55" cy="33" r="4.5" fill="#334155"/>
+              <!-- Botões -->
+              <circle cx="68" cy="20" r="2.2" fill="#38bdf8"/>
+              <circle cx="73" cy="25" r="2.2" fill="#f43f5e"/>
+              <circle cx="68" cy="30" r="2.2" fill="#3b82f6"/>
+              <circle cx="63" cy="25" r="2.2" fill="#ec4899"/>
+            </g>
+            <!-- Selo Oficial -->
+            <rect x="134" y="24" width="84" height="24" rx="12" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="176" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#ffffff">PS5 OFICIAL</text>
+          </svg>
+        `
+      },
+      {
+        id: 10,
+        name: "Gabi",
+        serious: false,
+        themeGradient: "from-amber-400 via-yellow-500 to-amber-600",
+        signColor: "text-amber-700",
+        headline: "Socialite Milionária em Paris!",
+        caption: "Qualquer mimo de luxo é bem-vindo — desde que o detector de pobreza barre panelas e metais!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#fefce8"/>
+            <!-- Torre Eiffel estilizada ao fundo -->
+            <polygon points="36,150 52,50 58,50 74,150 64,150 55,95 46,150" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+            <!-- Madame Chique -->
+            <path d="M98 76 L142 76 L152 150 L88 150 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <!-- Colar de pérolas (sem metal!) -->
+            <path d="M106 78 Q120 90 134 78" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="1 4" stroke-linecap="round"/>
+            <!-- Sacolas de grife nos braços -->
+            <path d="M98 82 L76 102" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <rect x="58" y="102" width="26" height="30" rx="3" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
+            <text x="71" y="120" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" font-weight="700" fill="#ffffff">LUXO</text>
+            <path d="M142 82 L164 102" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <rect x="154" y="102" width="26" height="30" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <text x="167" y="120" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" font-weight="700" fill="#ffffff">VIP</text>
+            <!-- Cabeça com Chapéu Gigante de Diva e Óculos -->
+            <circle cx="120" cy="54" r="17" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <ellipse cx="120" cy="40" rx="38" ry="8" fill="#be185d" stroke="#831843" stroke-width="2"/>
+            <path d="M102 40 Q120 22 138 40 Z" fill="#db2777" stroke="#831843" stroke-width="2"/>
+            <rect x="105" y="49" width="13" height="8" rx="3" fill="#0f172a"/>
+            <rect x="122" y="49" width="13" height="8" rx="3" fill="#0f172a"/>
+            <path d="M114 62 Q120 66 126 62" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Placa de Proibido Panela / Metal -->
+            <circle cx="204" cy="44" r="22" fill="#ffffff" stroke="#ef4444" stroke-width="4"/>
+            <circle cx="204" cy="46" r="9" fill="#64748b"/>
+            <line x1="186" y1="46" x2="196" y2="46" stroke="#334155" stroke-width="3"/>
+            <line x1="189" y1="29" x2="219" y2="59" stroke="#ef4444" stroke-width="4"/>
+          </svg>
+        `
+      },
+      {
+        id: 11,
+        name: "Miguel",
+        serious: true,
+        themeGradient: "from-sky-500 via-blue-500 to-indigo-600",
+        signColor: "text-sky-700",
+        headline: "Pedido Oficial: Brinquedo Bem Legal!",
+        caption: "Escolha garantida para muita ação, velocidade e aventura com os melhores brinquedos!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#e0f2fe"/>
+            <!-- Estrelas e nuvens alegres -->
+            <circle cx="42" cy="34" r="14" fill="#ffffff"/>
+            <circle cx="56" cy="34" r="11" fill="#ffffff"/>
+            <text x="186" y="38" font-size="18">⭐</text>
+            <!-- Foguete Espacial à esquerda -->
+            <g transform="translate(36, 48)">
+              <path d="M24 6 Q40 28 36 64 L12 64 Q8 28 24 6 Z" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+              <path d="M24 6 Q32 18 33 24 L15 24 Q16 18 24 6 Z" fill="#ef4444"/>
+              <polygon points="12,50 2,66 12,64" fill="#ef4444"/>
+              <polygon points="36,50 46,66 36,64" fill="#ef4444"/>
+              <circle cx="24" cy="38" r="7" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+              <polygon points="17,64 31,64 24,80" fill="#f59e0b"/>
+            </g>
+            <!-- Robô Amigável no centro -->
+            <g transform="translate(94, 34)">
+              <line x1="26" y1="0" x2="26" y2="12" stroke="#475569" stroke-width="3"/>
+              <circle cx="26" cy="0" r="4" fill="#ef4444"/>
+              <rect x="8" y="12" width="36" height="26" rx="6" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+              <circle cx="19" cy="24" r="4" fill="#fef08a"/>
+              <circle cx="33" cy="24" r="4" fill="#fef08a"/>
+              <rect x="18" y="31" width="16" height="3" rx="1.5" fill="#ffffff"/>
+              <rect x="4" y="42" width="44" height="38" rx="6" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+              <rect x="14" y="50" width="24" height="16" rx="3" fill="#dbeafe"/>
+              <circle cx="20" cy="58" r="3" fill="#10b981"/>
+              <circle cx="32" cy="58" r="3" fill="#f59e0b"/>
+            </g>
+            <!-- Carrinho Turbo na frente -->
+            <g transform="translate(74, 114)">
+              <path d="M16 18 L30 6 L66 6 L82 18 L94 22 L94 34 L6 34 L6 22 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+              <polygon points="32,9 63,9 72,18 24,18" fill="#bae6fd"/>
+              <circle cx="26" cy="34" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+              <circle cx="74" cy="34" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 12,
+        name: "Davi",
+        serious: true,
+        themeGradient: "from-emerald-500 via-green-500 to-teal-600",
+        signColor: "text-green-700",
+        headline: "Pedido Oficial: Brinquedo Bem Legal!",
+        caption: "Diversão garantida para soltar a imaginação com dinossauros, super-heróis e aventuras!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#dcfce7"/>
+            <!-- Chão -->
+            <rect x="0" y="142" width="240" height="28" fill="#86efac"/>
+            <!-- Dinossauro T-Rex Simpático -->
+            <g transform="translate(34, 34)">
+              <path d="M24 64 Q10 66 6 54 Q14 54 20 56 L24 36 Q26 12 48 12 L68 12 Q78 12 78 24 Q78 34 62 34 L54 34 L56 68 L30 68 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+              <!-- Espinhos nas costas -->
+              <polygon points="22,42 15,38 23,33" fill="#facc15"/>
+              <polygon points="24,30 17,25 26,21" fill="#facc15"/>
+              <!-- Olho e sorriso -->
+              <circle cx="60" cy="20" r="3.5" fill="#ffffff"/>
+              <circle cx="61" cy="20" r="2" fill="#0f172a"/>
+              <path d="M62 28 Q70 30 75 26" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round"/>
+              <!-- Pernas -->
+              <rect x="32" y="68" width="10" height="24" rx="4" fill="#16a34a" stroke="#15803d" stroke-width="2"/>
+              <rect x="46" y="68" width="10" height="24" rx="4" fill="#16a34a" stroke="#15803d" stroke-width="2"/>
+            </g>
+            <!-- Blocos de Montar Coloridos -->
+            <rect x="132" y="106" width="34" height="36" rx="4" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="166" y="106" width="34" height="36" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <rect x="148" y="72" width="36" height="34" rx="4" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+            <!-- Escudo de Super-Herói -->
+            <circle cx="166" cy="42" r="22" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+            <circle cx="166" cy="42" r="15" fill="#ffffff"/>
+            <circle cx="166" cy="42" r="9" fill="#2563eb"/>
+            <text x="166" y="46" text-anchor="middle" font-size="11" fill="#facc15">★</text>
+          </svg>
+        `
+      },
+      {
+        id: 13,
+        name: "Mari",
+        serious: false,
+        themeGradient: "from-violet-500 via-purple-500 to-fuchsia-500",
+        signColor: "text-violet-700",
+        headline: "General do Banho Cheiroso & Soneca!",
+        caption: "Marchando em ritmo de folga com pijama largo, chinelo, sabonete espumante e hidratante!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#f3e8ff"/>
+            <!-- Bolhas de sabão -->
+            <circle cx="44" cy="42" r="10" fill="#ffffff" stroke="#c084fc" stroke-width="2" opacity="0.8"/>
+            <circle cx="62" cy="28" r="6" fill="#ffffff" stroke="#c084fc" stroke-width="2" opacity="0.8"/>
+            <circle cx="192" cy="36" r="11" fill="#ffffff" stroke="#c084fc" stroke-width="2" opacity="0.8"/>
+            <!-- Pijama folgado de nuvens -->
+            <rect x="92" y="68" width="56" height="46" rx="10" fill="#818cf8" stroke="#4338ca" stroke-width="2"/>
+            <rect x="94" y="112" width="22" height="32" rx="6" fill="#818cf8" stroke="#4338ca" stroke-width="2"/>
+            <rect x="124" y="112" width="22" height="32" rx="6" fill="#818cf8" stroke="#4338ca" stroke-width="2"/>
+            <!-- Chinelos confortáveis -->
+            <ellipse cx="105" cy="148" rx="13" ry="5" fill="#f472b6" stroke="#be185d" stroke-width="1.5"/>
+            <ellipse cx="135" cy="148" rx="13" ry="5" fill="#f472b6" stroke="#be185d" stroke-width="1.5"/>
+            <!-- Escudo de Sabonete Espumante à esquerda -->
+            <path d="M92 76 L72 90" stroke="#fed7aa" stroke-width="10" stroke-linecap="round"/>
+            <rect x="44" y="76" width="34" height="44" rx="14" fill="#f9a8d4" stroke="#db2777" stroke-width="2.5"/>
+            <text x="61" y="102" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" font-weight="700" fill="#831843">SABÃO</text>
+            <!-- Hidratante gigante à direita -->
+            <path d="M148 76 L172 68" stroke="#fed7aa" stroke-width="10" stroke-linecap="round"/>
+            <rect x="170" y="54" width="24" height="40" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+            <rect x="177" y="46" width="10" height="8" fill="#0f172a"/>
+            <!-- Cabeça com máscara de dormir na testa -->
+            <circle cx="120" cy="46" r="19" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <rect x="102" y="31" width="36" height="10" rx="5" fill="#c084fc" stroke="#6b21a8" stroke-width="1.5"/>
+            <circle cx="113" cy="47" r="2.5" fill="#1e293b"/>
+            <circle cx="127" cy="47" r="2.5" fill="#1e293b"/>
+            <path d="M114 55 Q120 60 126 55" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 14,
+        name: "Marílio",
+        serious: false,
+        themeGradient: "from-yellow-500 via-amber-600 to-orange-700",
+        signColor: "text-amber-800",
+        headline: "Traje de Gala Oficial da Roça!",
+        caption: "Chapéu de palha desfiado, palitinho na boca, bermuda nova e chinelo pronto pra ir até a venda!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#fef9c3"/>
+            <!-- Cerca de madeira da roça -->
+            <rect x="14" y="96" width="212" height="8" fill="#b45309"/>
+            <rect x="14" y="122" width="212" height="8" fill="#b45309"/>
+            <rect x="32" y="84" width="12" height="68" fill="#92400e"/>
+            <rect x="196" y="84" width="12" height="68" fill="#92400e"/>
+            <!-- Terra -->
+            <rect x="0" y="148" width="240" height="22" fill="#d97706"/>
+            <!-- Camisa xadrez meio aberta -->
+            <rect x="94" y="72" width="52" height="38" rx="8" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+            <line x1="120" y1="72" x2="120" y2="110" stroke="#7c2d12" stroke-width="2"/>
+            <!-- Bermuda estampada -->
+            <path d="M94 108 L146 108 L149 136 L122 136 L120 122 L118 136 L91 136 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <!-- Pernas finas e Chinelo de dedo -->
+            <rect x="102" y="136" width="8" height="16" fill="#fed7aa"/>
+            <rect x="130" y="136" width="8" height="16" fill="#fed7aa"/>
+            <ellipse cx="106" cy="154" rx="12" ry="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+            <ellipse cx="134" cy="154" rx="12" ry="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+            <!-- Cabeça estilo Jeca Tatu simpático -->
+            <circle cx="120" cy="52" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <!-- Chapéu de palha gigante -->
+            <ellipse cx="120" cy="38" rx="36" ry="7" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+            <path d="M102 38 L106 20 L134 20 L138 38 Z" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+            <!-- Olhos e sorrisão com palito de capim -->
+            <circle cx="113" cy="50" r="2.5" fill="#1e293b"/>
+            <circle cx="127" cy="50" r="2.5" fill="#1e293b"/>
+            <path d="M112 58 Q120 65 128 58" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="126" y1="60" x2="148" y2="54" stroke="#65a30d" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 15,
+        name: "Matheus",
+        serious: false,
+        themeGradient: "from-indigo-600 via-blue-600 to-cyan-500",
+        signColor: "text-indigo-700",
+        headline: "Paladino do D20 Turbinado no Power Bank!",
+        caption: "Camisa lisa minimalista, dado crítico da Geek Naquele Pique e bateria 100% blindada pra campanha!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#eef2ff"/>
+            <!-- Raios de energia -->
+            <polygon points="168,66 154,88 166,88 158,112 182,84 170,84" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+            <!-- Mago/Geek de Camisa Lisa Bege/Preta -->
+            <rect x="88" y="72" width="54" height="58" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <!-- Dado D20 Gigante à esquerda -->
+            <polygon points="54,48 80,62 80,92 54,106 28,92 28,62" fill="#6366f1" stroke="#312e81" stroke-width="2.5"/>
+            <polygon points="54,48 70,74 38,74" fill="#818cf8" stroke="#312e81" stroke-width="1.5"/>
+            <text x="54" y="71" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#ffffff">20</text>
+            <text x="54" y="120" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="7.5" font-weight="700" fill="#4338ca">GEEK NAQUELE PIQUE</text>
+            <!-- Carregador Portátil (Power Bank) à direita -->
+            <rect x="176" y="64" width="34" height="54" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <rect x="182" y="74" width="22" height="10" rx="2" fill="#22c55e"/>
+            <text x="193" y="82" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="7" font-weight="700" fill="#ffffff">100%</text>
+            <!-- Cabo ligando o power bank -->
+            <path d="M176 96 Q156 106 142 96" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Cabeça do Mago Geek com óculos e chapéu -->
+            <circle cx="115" cy="48" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <polygon points="92,36 138,36 115,10" fill="#4f46e5" stroke="#312e81" stroke-width="2"/>
+            <rect x="102" y="43" width="11" height="8" rx="2" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <rect x="117" y="43" width="11" height="8" rx="2" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <path d="M109 56 Q115 61 121 56" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 16,
+        name: "Pedro",
+        serious: false,
+        themeGradient: "from-pink-400 via-rose-400 to-fuchsia-500",
+        signColor: "text-pink-600",
+        headline: "Muso Fitness Todo no Look Rosa!",
+        caption: "Conjuntinho rosa pastel, faixinha combinando e halteres de coração pra treinar com toda delicadeza!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#ffe4e6"/>
+            <!-- Coraçõezinhos no ar -->
+            <text x="42" y="38" font-size="16">💗</text>
+            <text x="182" y="42" font-size="16">💖</text>
+            <text x="186" y="132" font-size="14">✨</text>
+            <!-- Pernas fazendo pose delicada (uma dobradinha) -->
+            <path d="M112 108 L112 148" stroke="#fed7aa" stroke-width="10" stroke-linecap="round"/>
+            <path d="M126 108 L138 128 L128 146" fill="none" stroke="#fed7aa" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- Tênis rosa -->
+            <ellipse cx="110" cy="150" rx="11" ry="5" fill="#f472b6" stroke="#be185d" stroke-width="1.5"/>
+            <ellipse cx="128" cy="148" rx="11" ry="5" fill="#f472b6" stroke="#be185d" stroke-width="1.5"/>
+            <!-- Shortinho Rosa Academia -->
+            <path d="M100 92 L140 92 L143 112 L121 112 L120 104 L119 112 L97 112 Z" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+            <!-- Regata Rosa Pastel -->
+            <path d="M101 62 L139 62 L137 92 L103 92 Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="2"/>
+            <text x="120" y="81" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" font-weight="700" fill="#be185d">PINK GYM</text>
+            <!-- Braços segurando halteres cor-de-rosa -->
+            <path d="M101 66 Q80 62 76 46" fill="none" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <path d="M139 66 Q160 62 164 46" fill="none" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <!-- Halteres Rosa -->
+            <rect x="64" y="42" width="24" height="5" rx="2" fill="#f472b6"/>
+            <circle cx="64" cy="44.5" r="6" fill="#ec4899"/>
+            <circle cx="88" cy="44.5" r="6" fill="#ec4899"/>
+            <rect x="152" y="42" width="24" height="5" rx="2" fill="#f472b6"/>
+            <circle cx="152" cy="44.5" r="6" fill="#ec4899"/>
+            <circle cx="176" cy="44.5" r="6" fill="#ec4899"/>
+            <!-- Cabeça sorridente com faixinha rosa -->
+            <circle cx="120" cy="42" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <rect x="102" y="30" width="36" height="6" rx="3" fill="#ec4899"/>
+            <circle cx="113" cy="41" r="2.5" fill="#1e293b"/>
+            <circle cx="127" cy="41" r="2.5" fill="#1e293b"/>
+            <circle cx="109" cy="46" r="3.5" fill="#fb7185" opacity="0.7"/>
+            <circle cx="131" cy="46" r="3.5" fill="#fb7185" opacity="0.7"/>
+            <path d="M113 49 Q120 55 127 49" fill="none" stroke="#be185d" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 17,
+        name: "Maria Lucia",
+        serious: false,
+        themeGradient: "from-amber-500 via-orange-500 to-rose-500",
+        signColor: "text-orange-700",
+        headline: "Engenheira Chefe do Bobbie Goods!",
+        caption: "Capacete de obra na cabeça e precisão cirúrgica para colorir ursinhos fofos com 100 canetinhas!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#fff7ed"/>
+            <!-- Mesa de desenho -->
+            <rect x="24" y="114" width="192" height="44" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+            <!-- Caderno estilo Bobbie Goods aberto -->
+            <rect x="76" y="96" width="88" height="48" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+            <line x1="120" y1="96" x2="120" y2="144" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Ursinho fofo desenhado na página -->
+            <circle cx="98" cy="118" r="10" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/>
+            <circle cx="90" cy="110" r="3.5" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/>
+            <circle cx="106" cy="110" r="3.5" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/>
+            <circle cx="95" cy="117" r="1.5" fill="#0f172a"/>
+            <circle cx="101" cy="117" r="1.5" fill="#0f172a"/>
+            <!-- Copo cheio de canetinhas coloridas -->
+            <rect x="174" y="96" width="22" height="26" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+            <rect x="177" y="80" width="4" height="16" fill="#ef4444"/>
+            <rect x="183" y="76" width="4" height="20" fill="#3b82f6"/>
+            <rect x="189" y="81" width="4" height="15" fill="#10b981"/>
+            <!-- Artista com expressão super focada e Capacete de Obra -->
+            <rect x="96" y="66" width="48" height="32" rx="8" fill="#0284c7"/>
+            <circle cx="120" cy="46" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <!-- Capacete Amarelo de Engenharia -->
+            <path d="M100 38 Q120 16 140 38 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+            <rect x="96" y="36" width="48" height="5" rx="2" fill="#eab308"/>
+            <!-- Sobrancelhas super concentradas -->
+            <path d="M108 43 L117 46 M132 43 L123 46" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="113" cy="49" r="2.2" fill="#0f172a"/>
+            <circle cx="127" cy="49" r="2.2" fill="#0f172a"/>
+            <line x1="115" y1="57" x2="125" y2="57" stroke="#0f172a" stroke-width="2"/>
+          </svg>
+        `
+      },
+      {
+        id: 18,
+        name: "Vera",
+        serious: false,
+        themeGradient: "from-cyan-400 via-sky-400 to-blue-500",
+        signColor: "text-sky-700",
+        headline: "Modo Pluma nas Nuvens!",
+        caption: "Buscando uma blusinha tamanho M tão leve quanto uma pena para flutuar acima de qualquer calor!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#e0f2fe"/>
+            <!-- Nuvens fofas -->
+            <circle cx="52" cy="128" r="22" fill="#ffffff"/>
+            <circle cx="76" cy="126" r="26" fill="#ffffff"/>
+            <circle cx="104" cy="130" r="20" fill="#ffffff"/>
+            <circle cx="168" cy="126" r="22" fill="#ffffff"/>
+            <circle cx="192" cy="130" r="18" fill="#ffffff"/>
+            <!-- Linhas de brisa fresca -->
+            <path d="M24 54 Q64 46 92 56" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M150 48 Q186 40 216 50" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Personagem Zen Flutuando de Pernas Cruzadas -->
+            <path d="M96 92 Q120 106 144 92" fill="none" stroke="#3b82f6" stroke-width="11" stroke-linecap="round"/>
+            <!-- Blusinha super leve esvoaçante -->
+            <path d="M98 58 L142 58 L152 90 L88 90 Z" fill="#67e8f9" stroke="#0891b2" stroke-width="2"/>
+            <text x="120" y="79" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="#155e75">TAM M</text>
+            <!-- Braços abertos zen -->
+            <path d="M98 62 Q76 58 68 72" fill="none" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+            <path d="M142 62 Q164 58 172 72" fill="none" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+            <!-- Cabeça zen sorrindo -->
+            <circle cx="120" cy="40" r="17" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <path d="M110 38 Q113 35 116 38" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <path d="M124 38 Q127 35 130 38" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <path d="M114 46 Q120 51 126 46" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+            <!-- Borboletas -->
+            <text x="48" y="84" font-size="16">🦋</text>
+            <text x="178" y="80" font-size="16">🦋</text>
+          </svg>
+        `
+      },
+      {
+        id: 19,
+        name: "Célio",
+        serious: false,
+        themeGradient: "from-red-600 via-rose-700 to-slate-900",
+        signColor: "text-red-700",
+        headline: "Craque do Sofá com Meião do Mengão!",
+        caption: "Não precisa nem de chuteira: puxou o meião rubro-negro até o joelho, já entra em campo na sala!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#1e293b"/>
+            <!-- Holofotes de estádio -->
+            <polygon points="30,0 115,150 75,150" fill="#fef08a" opacity="0.22"/>
+            <polygon points="210,0 165,150 125,150" fill="#fef08a" opacity="0.22"/>
+            <!-- Gramado -->
+            <rect x="0" y="142" width="240" height="28" fill="#16a34a"/>
+            <!-- Meiões Rubro-Negros puxados até o joelho (destaque gigante!) -->
+            <rect x="96" y="102" width="16" height="44" rx="4" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+            <rect x="96" y="110" width="16" height="7" fill="#0f172a"/>
+            <rect x="96" y="124" width="16" height="7" fill="#0f172a"/>
+            <rect x="128" y="102" width="16" height="44" rx="4" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+            <rect x="128" y="110" width="16" height="7" fill="#0f172a"/>
+            <rect x="128" y="124" width="16" height="7" fill="#0f172a"/>
+            <!-- Calção -->
+            <path d="M94 84 L146 84 L148 104 L122 104 L120 96 L118 104 L92 104 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <!-- Camisa Rubro-Negra -->
+            <rect x="94" y="54" width="52" height="32" rx="6" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+            <rect x="94" y="62" width="52" height="7" fill="#0f172a"/>
+            <rect x="94" y="75" width="52" height="7" fill="#0f172a"/>
+            <!-- Braços comemorando gol -->
+            <path d="M94 58 L72 34" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <path d="M146 58 L168 34" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <!-- Cabeça vibrando -->
+            <circle cx="120" cy="36" r="16" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="114" cy="34" r="2.2" fill="#0f172a"/>
+            <circle cx="126" cy="34" r="2.2" fill="#0f172a"/>
+            <ellipse cx="120" cy="43" rx="6" ry="4" fill="#991b1b"/>
+            <!-- Bola de futebol -->
+            <circle cx="174" cy="138" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="174,132 179,136 177,142 171,142 169,136" fill="#0f172a"/>
+          </svg>
+        `
+      },
+      {
+        id: 20,
+        name: "Guilherme",
+        serious: false,
+        themeGradient: "from-rose-500 via-pink-500 to-amber-400",
+        signColor: "text-rose-700",
+        headline: "Diva de Novela Mexicana na Praia!",
+        caption: "Camisa aberta na brisa, shorts, Havaianas brilhantes e um leque rosa para abanar tanto glamour!",
+        svg: `
+          <svg viewBox="0 0 240 170" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="170" fill="#fff1f2"/>
+            <!-- Mar e areia ao fundo -->
+            <rect x="0" y="106" width="240" height="24" fill="#38bdf8"/>
+            <rect x="0" y="130" width="240" height="40" fill="#fde68a"/>
+            <!-- Pernas em pose dramática -->
+            <path d="M112 98 L106 144" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <path d="M126 98 L136 144" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+            <!-- Havaianas com brilho -->
+            <ellipse cx="104" cy="147" rx="11" ry="4.5" fill="#f43f5e" stroke="#881337" stroke-width="1.5"/>
+            <ellipse cx="138" cy="147" rx="11" ry="4.5" fill="#f43f5e" stroke="#881337" stroke-width="1.5"/>
+            <!-- Shorts de praia -->
+            <path d="M101 82 L139 82 L142 102 L121 102 L120 94 L119 102 L98 102 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <!-- Camisa tropical -->
+            <rect x="100" y="54" width="40" height="30" rx="6" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+            <!-- Mão esquerda na cintura -->
+            <path d="M100 58 L84 72 L100 80" fill="none" stroke="#fed7aa" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- Mão direita segurando Leque Cor-de-Rosa -->
+            <path d="M140 58 L158 52" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+            <path d="M156 54 L144 26 Q168 18 186 36 Z" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
+            <!-- Cabeça com Óculos de Coração -->
+            <circle cx="120" cy="36" r="16" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="113" cy="35" r="5" fill="#e11d48"/>
+            <circle cx="127" cy="35" r="5" fill="#e11d48"/>
+            <line x1="118" y1="35" x2="122" y2="35" stroke="#e11d48" stroke-width="2"/>
+            <path d="M115 44 Q120 48 125 44" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `
+      }
+    ];
+
+    // Estado da aplicação
+    let currentOrder = [...PARTICIPANTS];
+    let flippedIds = new Set();
+    let searchQuery = "";
+    let activeModalIndex = 0;
+
+    // Referências DOM
+    const cardsGrid = document.getElementById("cardsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const toggleAllText = document.getElementById("toggleAllText");
+    const toggleAllIcon = document.getElementById("toggleAllIcon");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const flippedCounter = document.getElementById("flippedCounter");
+    const totalCounter = document.getElementById("totalCounter");
+
+    // Modal DOM
+    const tvModal = document.getElementById("tvModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const prevModalBtn = document.getElementById("prevModalBtn");
+    const nextModalBtn = document.getElementById("nextModalBtn");
+    const modalHeaderBar = document.getElementById("modalHeaderBar");
+    const modalNumber = document.getElementById("modalNumber");
+    const modalTag = document.getElementById("modalTag");
+    const modalName = document.getElementById("modalName");
+    const modalSvgContainer = document.getElementById("modalSvgContainer");
+    const modalHeadline = document.getElementById("modalHeadline");
+    const modalCaption = document.getElementById("modalCaption");
+    const modalPositionText = document.getElementById("modalPositionText");
+
+    // Normaliza texto para busca sem acentos
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    // Filtra participantes conforme busca
+    function getFilteredParticipants() {
+      const q = normalizeText(searchQuery.trim());
+      if (!q) return currentOrder;
+      return currentOrder.filter((p) => normalizeText(p.name).includes(q));
+    }
+
+    // Atualiza contadores e botão Virar/Desvirar Todas
+    function updateHeaderStatus() {
+      totalCounter.textContent = PARTICIPANTS.length;
+      flippedCounter.textContent = flippedIds.size;
+
+      const allFlipped = flippedIds.size === PARTICIPANTS.length;
+      toggleAllText.textContent = allFlipped ? "Desvirar Todas" : "Virar Todas";
+      toggleAllIcon.textContent = allFlipped ? "🙈" : "🔄";
+    }
+
+    // Renderiza o grid de cartas
+    function renderCards() {
+      const list = getFilteredParticipants();
+      cardsGrid.innerHTML = "";
+
+      if (list.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      list.forEach((person) => {
+        const isFlipped = flippedIds.has(person.id);
+        const cardNumber = String(person.id).padStart(2, "0");
+
+        const scene = document.createElement("div");
+        scene.className = `card-scene select-none ${isFlipped ? "is-flipped" : ""}`;
+        scene.dataset.id = person.id;
+
+        scene.innerHTML = `
+          <div class="card-inner">
+            <!-- FRENTE DA CARTA: Placa de Loja Vibrante -->
+            <div class="card-face card-front bg-gradient-to-br ${person.themeGradient} p-3.5 sm:p-4 text-white">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-xs font-display font-bold text-xs sm:text-sm tracking-wide">
+                  #${cardNumber}
+                </span>
+                <span class="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center text-base sm:text-lg shadow-xs">
+                  🎁
+                </span>
+              </div>
+
+              <!-- Placa Estilo Letreiro Comercial -->
+              <div class="my-auto py-2">
+                <div class="store-sign px-3 py-4 sm:py-5 text-center border-2 border-slate-100">
+                  <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-0.5">
+                    Lista Secreta de
+                  </span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold ${person.signColor} leading-tight break-words">
+                    ${person.name}
+                  </h2>
+                </div>
+              </div>
+
+              <!-- Chamada inferior -->
+              <div class="text-center">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 backdrop-blur-xs font-bold text-xs sm:text-sm text-white shadow-xs">
+                  <span>👆</span> Clique para virar
+                </span>
+              </div>
+            </div>
+
+            <!-- VERSO DA CARTA: Ilustração SVG + Brincadeira (ou Pedido Oficial) -->
+            <div class="card-face card-back p-2.5 sm:p-3">
+              <!-- Cabeçalho compacto do verso -->
+              <div class="flex items-center justify-between gap-1.5 px-1">
+                <span class="font-display font-bold text-sm sm:text-base text-slate-800 truncate">
+                  #${cardNumber} • ${person.name}
+                </span>
+                ${
+                  person.serious
+                    ? `<span class="official-badge px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider shrink-0">Oficial</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider shrink-0">Dica</span>`
+                }
+              </div>
+
+              <!-- Moldura da Ilustração SVG -->
+              <div class="w-full aspect-[240/170] rounded-xl overflow-hidden border border-slate-200 bg-slate-50 my-1.5 shrink-0">
+                ${person.svg}
+              </div>
+
+              <!-- Texto cômico ou oficial -->
+              <div class="flex-1 flex flex-col justify-center text-center px-1">
+                <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900 leading-tight line-clamp-1">
+                  ${person.headline}
+                </h3>
+                <p class="text-[11px] sm:text-xs text-slate-600 font-semibold leading-snug mt-0.5 line-clamp-3">
+                  ${person.caption}
+                </p>
+              </div>
+
+              <!-- Botão Ampliar na Tela -->
+              <button
+                type="button"
+                data-zoom-id="${person.id}"
+                class="mt-1.5 w-full py-1.5 px-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 active:scale-95 text-white font-display font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span>📺</span> Ampliar na Tela
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Clique na carta: se estiver fechada, vira; se já estiver virada, abre o modal ampliado
+        scene.addEventListener("click", (e) => {
+          const zoomBtn = e.target.closest("[data-zoom-id]");
+          if (zoomBtn) {
+            e.stopPropagation();
+            openModalById(person.id);
+            return;
+          }
+
+          if (!flippedIds.has(person.id)) {
+            flippedIds.add(person.id);
+            scene.classList.add("is-flipped");
+            updateHeaderStatus();
+          } else {
+            openModalById(person.id);
+          }
+        });
+
+        cardsGrid.appendChild(scene);
+      });
+
+      updateHeaderStatus();
+    }
+
+    // Abre o modal de apresentação ampliada
+    function openModalById(personId) {
+      const list = getFilteredParticipants();
+      const idx = list.findIndex((p) => p.id === personId);
+      activeModalIndex = idx >= 0 ? idx : 0;
+      renderModalContent();
+      tvModal.classList.remove("hidden");
+      tvModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      tvModal.classList.add("hidden");
+      tvModal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function renderModalContent() {
+      const list = getFilteredParticipants();
+      if (list.length === 0) return;
+
+      const person = list[activeModalIndex];
+      // Garante que a carta também fique marcada como revelada
+      if (!flippedIds.has(person.id)) {
+        flippedIds.add(person.id);
+        renderCards();
+      }
+
+      modalHeaderBar.className = `px-5 py-3.5 flex items-center justify-between text-white bg-gradient-to-r ${person.themeGradient}`;
+      modalNumber.textContent = `#${String(person.id).padStart(2, "0")}`;
+      modalTag.textContent = person.serious ? "⭐ Pedido Oficial (Sem Zoeira)" : "🎭 Vitrine de Dicas";
+      modalName.textContent = person.name;
+      modalName.className = `font-display text-2xl sm:text-4xl font-bold ${person.signColor} tracking-tight`;
+      modalSvgContainer.innerHTML = person.svg;
+      modalHeadline.textContent = person.headline;
+      modalCaption.textContent = person.caption;
+      modalPositionText.textContent = `${activeModalIndex + 1} de ${list.length}`;
+    }
+
+    // Eventos de Controle
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim().length > 0) {
+        clearSearchBtn.classList.remove("hidden");
+        clearSearchBtn.classList.add("flex");
+      } else {
+        clearSearchBtn.classList.add("hidden");
+        clearSearchBtn.classList.remove("flex");
+      }
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      clearSearchBtn.classList.remove("flex");
+      renderCards();
+      searchInput.focus();
+    });
+
+    toggleAllBtn.addEventListener("click", () => {
+      if (flippedIds.size === PARTICIPANTS.length) {
+        flippedIds.clear();
+      } else {
+        PARTICIPANTS.forEach((p) => flippedIds.add(p.id));
+      }
+      renderCards();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      // Embaralhamento Fisher-Yates
+      for (let i = currentOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentOrder[i], currentOrder[j]] = [currentOrder[j], currentOrder[i]];
+      }
+      renderCards();
+    });
+
+    // Eventos do Modal
+    closeModalBtn.addEventListener("click", closeModal);
+    tvModal.addEventListener("click", (e) => {
+      if (e.target === tvModal) closeModal();
+    });
+
+    prevModalBtn.addEventListener("click", () => {
+      const list = getFilteredParticipants();
+      activeModalIndex = (activeModalIndex - 1 + list.length) % list.length;
+      renderModalContent();
+    });
+
+    nextModalBtn.addEventListener("click", () => {
+      const list = getFilteredParticipants();
+      activeModalIndex = (activeModalIndex + 1) % list.length;
+      renderModalContent();
+    });
+
+    // Navegação por teclado no modal (Esc, Setas Esquerda/Direita)
+    document.addEventListener("keydown", (e) => {
+      if (tvModal.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") prevModalBtn.click();
+      if (e.key === "ArrowRight") nextModalBtn.click();
+    });
+
+    // Inicialização
+    renderCards();
+  </script>
+</body>
+</html>
